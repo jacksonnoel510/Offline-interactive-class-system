@@ -257,7 +257,7 @@ function getDevServerConfig() {
                 warnings: false
             }
         },
-        host: 'localhost',
+        host: '172.17.20.30',
         hot: true,
         proxy: [
             {

@@ -1,0 +1,329 @@
+/* ==================== GLOBAL OVERRIDES ==================== */
+body, #react-ui {
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif !important;
+    background: linear-gradient(135deg, #1a237e 0%, #311b92 100%) !important;
+}
+
+/* ==================== WELCOME PAGE CUSTOMIZATION ==================== */
+/* Remove all Jitsi branding */
+.watermark, 
+.powered-by, 
+.jitsi-watermark,
+[class*="watermark"],
+[class*="brand"] {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* Welcome page header */
+.welcome-page-header {
+    background: transparent !important;
+    padding: 40px 20px 20px !important;
+    text-align: center !important;
+}
+
+.welcome-page-title {
+    color: #ffffff !important;
+    font-size: 2.8rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 10px !important;
+    text-shadow: 0 2px 15px rgba(0, 0, 0, 0.4) !important;
+    letter-spacing: -0.5px !important;
+}
+
+.welcome-page-subtitle {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-size: 1.2rem !important;
+    font-weight: 300 !important;
+    max-width: 600px !important;
+    margin: 0 auto 40px !important;
+    line-height: 1.6 !important;
+}
+
+/* ==================== PRE-JOIN SCREEN ==================== */
+.premeeting-screen {
+    background: rgba(255, 255, 255, 0.08) !important;
+    backdrop-filter: blur(20px) !important;
+    border-radius: 24px !important;
+    padding: 40px !important;
+    margin: 20px auto !important;
+    max-width: 500px !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+}
+
+.premeeting-title {
+    color: #ffffff !important;
+    font-size: 1.8rem !important;
+    font-weight: 600 !important;
+    margin-bottom: 10px !important;
+    text-align: center !important;
+}
+
+.premeeting-subtitle {
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-size: 1rem !important;
+    margin-bottom: 30px !important;
+    text-align: center !important;
+}
+
+/* ==================== INPUT FIELDS ==================== */
+.enter-room-input,
+.display-name-input,
+.premeeting-screen input[type="text"] {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 2px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 12px !important;
+    color: #ffffff !important;
+    font-size: 16px !important;
+    padding: 16px 20px !important;
+    width: 100% !important;
+    margin-bottom: 20px !important;
+    transition: all 0.3s ease !important;
+}
+
+.enter-room-input:focus,
+.display-name-input:focus {
+    border-color: #4CAF50 !important;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2) !important;
+    outline: none !important;
+    background: rgba(255, 255, 255, 0.15) !important;
+}
+
+.enter-room-input::placeholder,
+.display-name-input::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* ==================== BUTTONS ==================== */
+.welcome-page-button,
+.premeeting-screen .action-btn,
+.join-meeting-button {
+    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%) !important;
+    border: none !important;
+    border-radius: 25px !important;
+    color: white !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    padding: 16px 40px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    display: inline-block !important;
+    text-align: center !important;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3) !important;
+}
+
+.welcome-page-button:hover,
+.premeeting-screen .action-btn:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4) !important;
+    background: linear-gradient(135deg, #45a049 0%, #1B5E20 100%) !important;
+}
+
+.welcome-page-button:active {
+    transform: translateY(-1px) !important;
+}
+
+/* Secondary buttons */
+.secondary-button,
+.cancel-button {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 2px solid rgba(255, 255, 255, 0.3) !important;
+    color: white !important;
+}
+
+.secondary-button:hover {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* ==================== DEVICE SELECTION ==================== */
+.device-selector-container {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-radius: 12px !important;
+    padding: 20px !important;
+    margin: 20px 0 !important;
+}
+
+.device-selector-title {
+    color: white !important;
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    margin-bottom: 15px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.device-selector-title::before {
+    content: "⚙️" !important;
+    font-size: 1.2rem !important;
+}
+
+.device-selector-dropdown {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 2px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 8px !important;
+    color: white !important;
+    padding: 10px 15px !important;
+    width: 100% !important;
+    margin-bottom: 10px !important;
+}
+
+/* ==================== VIDEO PREVIEW ==================== */
+.video-preview-container {
+    border-radius: 18px !important;
+    overflow: hidden !important;
+    border: 3px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4) !important;
+    margin: 20px 0 !important;
+    position: relative !important;
+}
+
+.video-preview-label {
+    position: absolute !important;
+    top: 15px !important;
+    left: 15px !important;
+    background: rgba(0, 0, 0, 0.6) !important;
+    color: white !important;
+    padding: 6px 12px !important;
+    border-radius: 20px !important;
+    font-size: 0.85rem !important;
+    z-index: 10 !important;
+}
+
+/* ==================== CHECKBOXES & TOGGLES ==================== */
+.settings-checkbox-container {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-radius: 10px !important;
+    padding: 15px !important;
+    margin: 10px 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 15px !important;
+}
+
+.settings-checkbox {
+    width: 20px !important;
+    height: 20px !important;
+    accent-color: #4CAF50 !important;
+}
+
+.settings-checkbox-label {
+    color: white !important;
+    font-size: 0.95rem !important;
+    flex: 1 !important;
+}
+
+/* Custom toggle switch */
+.toggle-switch {
+    position: relative !important;
+    width: 60px !important;
+    height: 30px !important;
+}
+
+.toggle-switch input {
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+.toggle-slider {
+    position: absolute !important;
+    cursor: pointer !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    transition: .4s !important;
+    border-radius: 34px !important;
+}
+
+.toggle-slider:before {
+    position: absolute !important;
+    content: "" !important;
+    height: 22px !important;
+    width: 22px !important;
+    left: 4px !important;
+    bottom: 4px !important;
+    background-color: white !important;
+    transition: .4s !important;
+    border-radius: 50% !important;
+}
+
+input:checked + .toggle-slider {
+    background-color: #4CAF50 !important;
+}
+
+input:checked + .toggle-slider:before {
+    transform: translateX(30px) !important;
+}
+
+/* ==================== CUSTOM FOOTER ==================== */
+.welcome-page-footer::after {
+    content: "© 2024 Your Company. All rights reserved. | Secure Video Conferencing Platform" !important;
+    display: block !important;
+    text-align: center !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+    font-size: 0.8rem !important;
+    margin-top: 40px !important;
+    padding-top: 20px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 768px) {
+    .premeeting-screen {
+        padding: 25px !important;
+        margin: 10px !important;
+        border-radius: 16px !important;
+    }
+    
+    .welcome-page-title {
+        font-size: 2rem !important;
+    }
+    
+    .welcome-page-button {
+        padding: 14px 30px !important;
+        font-size: 15px !important;
+    }
+    
+    .enter-room-input,
+    .display-name-input {
+        padding: 14px !important;
+        font-size: 15px !important;
+    }
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.premeeting-screen {
+    animation: fadeIn 0.6s ease-out !important;
+}
+
+/* ==================== CUSTOM SCROLLBAR ==================== */
+::-webkit-scrollbar {
+    width: 8px !important;
+    height: 8px !important;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 4px !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3) !important;
+    border-radius: 4px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4) !important;
+}

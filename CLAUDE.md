@@ -154,7 +154,7 @@ The project uses WebDriver (WebdriverIO) for end-to-end testing. Test files are 
 
 ### System Requirements
 - **Node.js and npm** are required
-- Development server runs at https://localhost:8080/
+- Development server runs at https://172.17.20.30:8080/
 - Certificate errors in development are expected (self-signed certificates)
 
 ### Development Workflow
