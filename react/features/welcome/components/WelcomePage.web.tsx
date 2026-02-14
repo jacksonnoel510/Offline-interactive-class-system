@@ -222,7 +222,7 @@ class WelcomePage extends AbstractWelcomePage<IProps> {
                             }
                         </div> */}
                         <h1 className = 'header-text-title'>
-                        Offline interactive classroom
+                        OICS
                         </h1>
                         <span className = 'header-text-subtitle'>
                             {t('welcomepage.headerSubtitle')}

@@ -1,33 +1,48 @@
 /**
- * Style variables
+ * Style variables - Modern Jitsi Design System
  */
-$baseFontFamily: -apple-system, BlinkMacSystemFont, 'open_sanslight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+$baseFontFamily: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
 /**
  * Size variables.
  */
 
 // Video layout.
-$thumbnailsBorder: 2px;
+$thumbnailsBorder: 3px;
+$videoBorderRadius: 16px;
+$videoShadowActive: 0 0 0 3px rgba(59, 130, 246, 0.5);
+$videoGridGap: 8px;
 
 /**
  * Toolbar
  */
-$newToolbarBackgroundColor: #131519;
-$newToolbarSize: 48px;
-$newToolbarSizeMobile: 60px;
+$newToolbarBackgroundColor: rgba(15, 23, 42, 0.92);
+$newToolbarSize: 56px;
+$newToolbarSizeMobile: 64px;
 $newToolbarSizeWithPadding: calc(#{$newToolbarSize} + 24px);
+$toolbarBackdropFilter: blur(20px) saturate(180%);
+$toolbarBorderRadius: 28px;
+$toolbarButtonSize: 44px;
+$toolbarButtonHoverBg: rgba(255, 255, 255, 0.1);
+$toolbarButtonActiveBg: rgba(255, 255, 255, 0.15);
 
 /**
  * Chat
  */
-$chatBackgroundColor: #131519;
+$chatBackgroundColor: rgba(15, 23, 42, 0.92);
+$chatWidth: 360px;
+$chatMessageBorderRadius: 16px;
+$chatMessageSentBg: #3b82f6;
+$chatMessageReceivedBg: rgba(255, 255, 255, 0.08);
 
 /**
  * Misc.
  */
-$borderRadius: 4px;
-$scrollHeight: 7px;
+$borderRadius: 12px;
+$borderRadiusLarge: 16px;
+$borderRadiusXL: 20px;
+$scrollHeight: 8px;
+// $glassEffect: backdrop-filter: blur(20px) saturate(180%);
 
 /**
  * Z-indexes. TODO: Replace this by a function.
@@ -36,8 +51,8 @@ $zindex0: 0;
 $zindex1: 1;
 $zindex2: 2;
 $zindex3: 3;
-$toolbarZ: 250;
-$watermarkZ: 253;
+$toolbarZ: 300;
+$watermarkZ: 250;
 
 // Place filmstrip videos over toolbar in order
 // to make connection info visible.
@@ -46,116 +61,249 @@ $filmstripVideosZ: $toolbarZ + 1;
 /**
  * Unsupported browser
  */
-$primaryUnsupportedBrowserButtonBgColor: #0052CC;
-$unsupportedBrowserButtonBgColor: rgba(9, 30, 66, 0.04);
-$unsupportedBrowserTextColor: #4a4a4a;
-$unsupportedBrowserTextSmallFontSize: 1rem;
-$unsupportedBrowserTitleColor: #fff;
-$unsupportedBrowserTitleFontSize: 1.5rem;
-$unsupportedDesktopBrowserTextColor: rgba(255, 255, 255, 0.7);
-$unsupportedDesktopBrowserTextFontSize: 1.25rem;
+$primaryUnsupportedBrowserButtonBgColor: #3b82f6;
+$unsupportedBrowserButtonBgColor: rgba(255, 255, 255, 0.1);
+$unsupportedBrowserTextColor: #f1f5f9;
+$unsupportedBrowserTextSmallFontSize: 0.875rem;
+$unsupportedBrowserTitleColor: #ffffff;
+$unsupportedBrowserTitleFontSize: 1.75rem;
+$unsupportedDesktopBrowserTextColor: rgba(255, 255, 255, 0.8);
+$unsupportedDesktopBrowserTextFontSize: 1.125rem;
 
 /**
  * The size of the default watermark.
  */
-$watermarkWidth: 71px;
-$watermarkHeight: 32px;
+$watermarkWidth: 80px;
+$watermarkHeight: 36px;
 
-$welcomePageWatermarkWidth: 71px;
-$welcomePageWatermarkHeight: 32px;
+$welcomePageWatermarkWidth: 90px;
+$welcomePageWatermarkHeight: 40px;
 
 /**
  * Welcome page variables.
  */
-$welcomePageDescriptionColor: #fff;
+$welcomePageDescriptionColor: rgba(255, 255, 255, 0.8);
 $welcomePageFontFamily: inherit;
-$welcomePageBackground: none;
-$welcomePageTitleColor: #fff;
+$welcomePageBackground: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+$welcomePageTitleColor: #ffffff;
+$welcomePageSubtitleColor: rgba(255, 255, 255, 0.7);
 
-$welcomePageHeaderBackground: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url('../images/welcome-background.png');
+$welcomePageHeaderBackground: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(30, 41, 59, 0.85) 100%), radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.25) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.2) 0%, transparent 50%), url('');
 $welcomePageHeaderBackgroundPosition: center;
-$welcomePageHeaderBackgroundRepeat: none;
+$welcomePageHeaderBackgroundRepeat: no-repeat;
 $welcomePageHeaderBackgroundSize: cover;
-$welcomePageHeaderPadding: 1rem;
-$welcomePageHeaderTitleMaxWidth: initial;
+$welcomePageHeaderPadding: 80px 24px 80px;
+$welcomePageHeaderTitleMaxWidth: 800px;
 $welcomePageHeaderTextAlign: center;
-$welcomePageButtonBg: #0074E0;
-$welcomePageButtonHoverBg: #4687ED;
-$welcomePageButtonFocusOutline: #00225A;
+$welcomePageButtonBg: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+$welcomePageButtonHoverBg: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+$welcomePageButtonFocusOutline: #1e40af;
+$welcomePageButtonShadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+$welcomePageButtonShadowHover: 0 8px 25px rgba(59, 130, 246, 0.6);
 
-$welcomePageHeaderContainerMarginTop: 104px;
+$welcomePageHeaderContainerMarginTop: 100px;
 $welcomePageHeaderContainerDisplay: flex;
 $welcomePageHeaderContainerMargin: $welcomePageHeaderContainerMarginTop auto 0;
 
-$welcomePageHeaderTextTitleMarginBottom: 0;
-$welcomePageHeaderTextTitleFontSize: 2.625rem;
-$welcomePageHeaderTextTitleFontWeight: normal;
-$welcomePageHeaderTextTitleLineHeight: 3.125rem;
+$welcomePageHeaderTextTitleMarginBottom: 16px;
+$welcomePageHeaderTextTitleFontSize: 3.5rem;
+$welcomePageHeaderTextTitleFontWeight: 800;
+$welcomePageHeaderTextTitleLineHeight: 1.1;
 $welcomePageHeaderTextTitleOpacity: 1;
+$welcomePageHeaderTextTitleGradient: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+$welcomePageHeaderTextTitleLetterSpacing: -0.02em;
+
+$welcomePageHeaderTextSubtitleFontSize: 1.25rem;
+$welcomePageHeaderTextSubtitleFontWeight: 400;
+$welcomePageHeaderTextSubtitleLineHeight: 1.6;
+$welcomePageHeaderTextSubtitleMaxWidth: 600px;
+$welcomePageHeaderTextSubtitleMargin: 0 auto 48px;
 
 $welcomePageEnterRoomDisplay: flex;
-$welcomePageEnterRoomWidth: calc(100% - 32px);
-$welcomePageEnterRoomPadding: 4px;
-$welcomePageEnterRoomMargin: 0 auto;
+$welcomePageEnterRoomWidth: 560px;
+$welcomePageEnterRoomPadding: 8px;
+$welcomePageEnterRoomMargin: 40px auto 0;
+$welcomePageEnterRoomBackground: rgba(255, 255, 255, 0.08);
+$welcomePageEnterRoomBorderRadius: 20px;
+$welcomePageEnterRoomBackdrop: blur(12px);
+$welcomePageEnterRoomBorder: 1px solid rgba(255, 255, 255, 0.1);
+$welcomePageEnterRoomShadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+
+$welcomePageInputBorderRadius: 12px;
+$welcomePageInputHeight: 56px;
+$welcomePageInputFontSize: 1rem;
+$welcomePageInputBackground: rgba(255, 255, 255, 0.05);
+$welcomePageInputBorder: 2px solid transparent;
+$welcomePageInputFocusBorder: 2px solid #3b82f6;
+$welcomePageInputFocusShadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+$welcomePageInputPlaceholderColor: rgba(255, 255, 255, 0.4);
+
+$welcomePageButtonHeight: 56px;
+$welcomePageButtonFontSize: 1rem;
+$welcomePageButtonFontWeight: 600;
+$welcomePageButtonBorderRadius: 12px;
+$welcomePageButtonPadding: 0 32px;
+$welcomePageButtonTransition: all 0.2s ease;
 
 $welcomePageTabContainerDisplay: flex;
 $welcomePageTabContentDisplay: inherit;
 $welcomePageTabButtonsDisplay: flex;
 $welcomePageTabDisplay: block;
+$welcomePageTabBorderRadius: 12px;
+$welcomePageTabBackground: rgba(255, 255, 255, 0.05);
+$welcomePageTabActiveBackground: rgba(59, 130, 246, 0.2);
+$welcomePageTabBorder: 1px solid rgba(255, 255, 255, 0.1);
+
+/**
+ * Filmstrip
+ */
+$filmstripThumbnailSize: 96px;
+$filmstripThumbnailBorderRadius: 12px;
+$filmstripThumbnailBorder: 2px solid transparent;
+$filmstripThumbnailBorderActive: 2px solid #3b82f6;
+$filmstripBackground: rgba(15, 23, 42, 0.8);
+
+/**
+ * Participant List
+ */
+$participantItemHeight: 60px;
+$participantAvatarSize: 40px;
+$participantAvatarBorderRadius: 10px;
+$participantNameFontSize: 0.95rem;
+$participantStatusSize: 8px;
+$participantStatusOnline: #10b981;
+$participantStatusSpeaking: #3b82f6;
+
+/**
+ * Connection Quality
+ */
+$connectionQualityGood: #10b981;
+$connectionQualityMedium: #f59e0b;
+$connectionQualityPoor: #ef4444;
+$connectionQualityIndicatorSize: 6px;
+
+/**
+ * Notifications
+ */
+$notificationBackground: rgba(15, 23, 42, 0.95);
+$notificationBorderRadius: 12px;
+$notificationBorder: 1px solid rgba(255, 255, 255, 0.1);
+$notificationShadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+
+/**
+ * Icons
+ */
+$iconSizeSmall: 16px;
+$iconSizeMedium: 20px;
+$iconSizeLarge: 24px;
+$iconColor: rgba(255, 255, 255, 0.9);
+$iconColorHover: #ffffff;
+
+/**
+ * Animations
+ */
+$transitionFast: 150ms ease;
+$transitionBase: 250ms ease;
+$transitionSlow: 350ms ease;
+$animationSlideUp: slideUp 0.3s ease;
+$animationFadeIn: fadeIn 0.2s ease;
+$animationPulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 
 /**
  * Deep-linking page variables.
  */
-$deepLinkingMobileLogoHeight: 40px;
+$deepLinkingMobileLogoHeight: 48px;
+$deepLinkingMobileLogoWidth: 160px;
 
-$deepLinkingMobileHeaderBackground: #f1f2f5;
+$deepLinkingMobileHeaderBackground: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
 
-$deepLinkingMobileLinkColor: inherit;
-$deepLinkingMobileTextFontSize: inherit;
-$deepLinkingMobileTextLineHeight: inherit;
+$deepLinkingMobileLinkColor: #3b82f6;
+$deepLinkingMobileTextFontSize: 1rem;
+$deepLinkingMobileTextLineHeight: 1.5;
 
-$deepLinkingDialInConferenceIdMargin: 10px 0 10px 0;
-$deepLinkingDialInConferenceIdPadding: inherit;
-$deepLinkingDialInConferenceIdBackgroundColor: inherit;
-$deepLinkingDialInConferenceIdBorderRadius: inherit;
+$deepLinkingDialInConferenceIdMargin: 16px 0;
+$deepLinkingDialInConferenceIdPadding: 24px;
+$deepLinkingDialInConferenceIdBackgroundColor: rgba(255, 255, 255, 0.05);
+$deepLinkingDialInConferenceIdBorderRadius: 16px;
+$deepLinkingDialInConferenceIdBorder: 1px solid rgba(255, 255, 255, 0.1);
 
-$deepLinkingDialInConferenceDescriptionFontSize: 0.8em;
-$deepLinkingDialInConferenceDescriptionLineHeight: inherit;
-$deepLinkingDialInConferenceDescriptionMarginBottom: none;
+$deepLinkingDialInConferenceDescriptionFontSize: 0.875rem;
+$deepLinkingDialInConferenceDescriptionLineHeight: 1.5;
+$deepLinkingDialInConferenceDescriptionMarginBottom: 8px;
 
-$deepLinkingDialInConferencePinFontSize: inherit;
-$deepLinkingDialInConferencePinLineHeight: inherit;
+$deepLinkingDialInConferencePinFontSize: 1.5rem;
+$deepLinkingDialInConferencePinLineHeight: 1.3;
+$deepLinkingDialInConferencePinFontWeight: 600;
 
-$depLinkingMobileHrefLineHeight: 2.2857142857142856em;
-$deepLinkingMobileHrefFontWeight: bolder;
-$deepLinkingMobileHrefFontSize: inherit;
+$depLinkingMobileHrefLineHeight: 1.5;
+$deepLinkingMobileHrefFontWeight: 600;
+$deepLinkingMobileHrefFontSize: 1rem;
 
-$deepLinkingMobileButtonHeight: 2.2857142857142856em;
-$deepLinkingMobileButtonLineHeight: 2.2857142857142856em;
-$deepLinkingMobileButtonMargin: 18px auto 10px;
-$deepLinkingMobileButtonWidth: auto;
-$deepLinkingMobileButtonFontWeight: bold;
-$deepLinkingMobileButtonFontSize: inherit;
+$deepLinkingMobileButtonHeight: 56px;
+$deepLinkingMobileButtonLineHeight: 56px;
+$deepLinkingMobileButtonMargin: 32px auto 20px;
+$deepLinkingMobileButtonWidth: 240px;
+$deepLinkingMobileButtonFontWeight: 600;
+$deepLinkingMobileButtonFontSize: 1rem;
+$deepLinkingMobileButtonBorderRadius: 12px;
+$deepLinkingMobileButtonBackground: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
 
-$primaryDeepLinkingMobileButtonBorderRadius: inherit;
+$primaryDeepLinkingMobileButtonBorderRadius: 12px;
 
 /**
 * Chrome extension banner variables.
 */
 $chromeExtensionBannerDontShowAgainDisplay: flex;
-$chromeExtensionBannerHeight: 128px;
-$chromeExtensionBannerTop: 80px;
-$chromeExtensionBannerRight: 16px;
-$chromeExtensionBannerTopInMeeting: 10px;
-$chromeExtensionBannerRightInMeeeting: 10px;
+$chromeExtensionBannerHeight: 160px;
+$chromeExtensionBannerTop: 100px;
+$chromeExtensionBannerRight: 32px;
+$chromeExtensionBannerTopInMeeting: 24px;
+$chromeExtensionBannerRightInMeeeting: 24px;
+$chromeExtensionBannerBackground: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+$chromeExtensionBannerBorderRadius: 20px;
+$chromeExtensionBannerBorder: 1px solid rgba(59, 130, 246, 0.3);
+$chromeExtensionBannerBoxShadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+$chromeExtensionBannerPadding: 24px;
 
 /**
 * media type thresholds
 */
 $verySmallScreen: 500px;
+$smallScreen: 768px;
+$mediumScreen: 1024px;
+$largeScreen: 1280px;
 
 /**
 * Prejoin / premeeting screen
 */
+$prejoinDefaultContentWidth: 440px;
+$prejoinBackground: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+$prejoinVideoPreviewBorderRadius: 20px;
+$prejoinVideoPreviewBoxShadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+$prejoinControlsBackground: rgba(255, 255, 255, 0.08);
+$prejoinControlsBorderRadius: 16px;
+$prejoinControlsBackdrop: blur(12px);
+$prejoinControlsBorder: 1px solid rgba(255, 255, 255, 0.1);
+$prejoinControlsPadding: 24px;
 
-$prejoinDefaultContentWidth: 336px;
+/**
+ * Loading States
+ */
+$loadingSpinnerSize: 40px;
+$loadingSpinnerColor: #3b82f6;
+$loadingOverlayBackground: rgba(15, 23, 42, 0.9);
+
+/**
+ * Accessibility
+ */
+$focusRingWidth: 3px;
+$focusRingColor: rgba(59, 130, 246, 0.5);
+$focusRingOffset: 2px;
+
+/**
+ * Scrollbars
+ */
+$scrollbarWidth: 8px;
+$scrollbarTrackColor: rgba(255, 255, 255, 0.05);
+$scrollbarThumbColor: rgba(255, 255, 255, 0.2);
+$scrollbarThumbHoverColor: rgba(255, 255, 255, 0.3);

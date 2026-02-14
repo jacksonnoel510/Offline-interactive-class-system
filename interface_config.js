@@ -32,7 +32,7 @@ var interfaceConfig = {
     
     // Welcome page customization
     DISPLAY_WELCOME_FOOTER: false,
-    DISPLAY_WELCOME_PAGE_CONTENT: false,
+    DISPLAY_WELCOME_PAGE_CONTENT: true,
     DISPLAY_WELCOME_PAGE_ADDITIONAL_CARD: false,
     DISPLAY_WELCOME_PAGE_TOOLBAR_ADDITIONAL_CONTENT: false,
     GENERATE_ROOMNAMES_ON_WELCOME_PAGE: false,
@@ -88,7 +88,7 @@ var interfaceConfig = {
     ENABLE_DIAL_OUT: true,
     
     // Recent meetings list
-    RECENT_LIST_ENABLED: true,
+    RECENT_LIST_ENABLED: false,
     
     // Language detection
     LANG_DETECTION: true,
