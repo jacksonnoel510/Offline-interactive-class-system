@@ -1,5 +1,19 @@
 <html itemscope itemtype="http://schema.org/Product" prefix="og: http://ogp.me/ns#" xmlns="http://www.w3.org/1999/html">
   <head>
+    <script>
+    // Disable service worker registration to avoid SSL errors
+    window.ShouldRegisterWorker = false;
+
+    // Or override the service worker registration
+    const originalRegister = navigator.serviceWorker?.register;
+    if (originalRegister) {
+        navigator.serviceWorker.register = function() {
+            console.log('Service worker registration disabled');
+            return Promise.reject(new Error('Service worker disabled'));
+        };
+    }
+</script>
+
     <!--#include virtual="head.html" -->
     <meta charset="utf-8">
     <meta http-equiv="content-type" content="text/html;charset=utf-8">
@@ -13,6 +27,7 @@
     <link rel="manifest" id="manifest-placeholder">
 
     <script>
+
         function contextRoot(pathname) {
             const contextRootEndIndex = pathname.lastIndexOf('/');
 
@@ -195,8 +210,9 @@
         window.addEventListener(
             'error', loadErrHandler, true /* capture phase type of listener */);
     </script>
-    <script><!--#include virtual="/config.js" --></script><!-- adapt to your needs, i.e. set hosts and bosh path -->
-    <script><!--#include virtual="/interface_config.js" --></script>
+    <script src="config.js"></script>
+    <script src="interface_config.js"></script>
+
     <script src="libs/lib-jitsi-meet.min.js?v=139"></script>
     <script src="libs/app.bundle.min.js?v=139"></script>
     <!--#include virtual="title.html" -->

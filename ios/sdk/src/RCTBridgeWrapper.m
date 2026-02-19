@@ -86,7 +86,7 @@ static NSURL *serverRootWithHost(NSString *host) {
                             [NSCharacterSet newlineCharacterSet]];
     });
 
-    NSString *host = ipGuess ?: @"localhost";
+    NSString *host = ipGuess ?: @"172.17.20.127";
 
     if ([self isPackagerRunning:host]) {
         return host;

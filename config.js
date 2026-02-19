@@ -25,31 +25,29 @@ if (subdomain.startsWith('<!--')) {
 var enableJaaS = false;
 
 var config = {
+    tokenAuthUrl: "http://172.17.20.127:8080/auth/{room}",
     // Connection
     //
 
     hosts: {
-        // XMPP domain.
-        domain: 'jitsi-meet.example.com',
+        // XMPP domain - use the default Jitsi domain
+        domain: 'meet.jitsi',
 
         // When using authentication, domain for guest users.
-        // anonymousdomain: 'guest.example.com',
+        anonymousdomain: 'guest.meet.jitsi',
 
-        // Domain for authenticated users. Defaults to <domain>.
-        // authdomain: 'jitsi-meet.example.com',
+        // Focus component domain
+        focus: 'focus.meet.jitsi',
 
-        // Focus component domain. Defaults to focus.<domain>.
-        // focus: 'focus.jitsi-meet.example.com',
-
-        // XMPP MUC domain. FIXME: use XEP-0030 to discover it.
-        muc: 'conference.' + subdomain + 'jitsi-meet.example.com',
+        // XMPP MUC domain
+        muc: 'conference.meet.jitsi',
     },
 
-    // BOSH URL. FIXME: use XEP-0156 to discover it.
-    bosh: 'https://jitsi-meet.example.com/' + subdir + 'http-bind',
+    // BOSH URL - use relative path (will be proxied)
+    bosh: '/http-bind',
 
-    // Websocket URL (XMPP)
-    websocket: 'wss://jitsi-meet.example.com/' + subdir + 'xmpp-websocket',
+    // Websocket URL - use the same host as your frontend (proxied)
+    websocket: 'wss://' + window.location.host + '/xmpp-websocket',
 
     // websocketKeepAliveUrl: 'https://jitsi-meet.example.com/' + subdir + '_unlock',
 
