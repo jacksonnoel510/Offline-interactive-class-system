@@ -205,12 +205,12 @@ class WelcomePage extends AbstractWelcomePage<IProps> {
                     <div className = 'header-container'>
                         <div className = 'header-watermark-container'>
                             <div className = 'welcome-watermark'>
-                                <Watermarks
+                                {/* <Watermarks
                                     defaultJitsiLogoURL = { DEFAULT_WELCOME_PAGE_LOGO_URL }
-                                    noMargins = { true } />
+                                    noMargins = { true } /> */}
                             </div>
                         </div>
-                        <div className = 'welcome-page-settings'>
+                        {/* <div className = 'welcome-page-settings'>
                             <SettingsButton
                                 defaultTab = { SETTINGS_TABS.CALENDAR }
                                 isDisplayedOnWelcomePage = { true } />
@@ -220,9 +220,9 @@ class WelcomePage extends AbstractWelcomePage<IProps> {
                                     ref = { this._setAdditionalToolbarContentRef } />
                                 : null
                             }
-                        </div>
+                        </div> */}
                         <h1 className = 'header-text-title'>
-                            {t('welcomepage.headerTitle')}
+                        OICS
                         </h1>
                         <span className = 'header-text-subtitle'>
                             {t('welcomepage.headerSubtitle')}
@@ -254,7 +254,7 @@ class WelcomePage extends AbstractWelcomePage<IProps> {
                                     onClick = { this._onFormSubmit }
                                     tabIndex = { 0 }
                                     type = 'button'>
-                                    {t('welcomepage.startMeeting')}
+                                    Start class
                                 </button>
                             </div>
                         </div>
@@ -376,40 +376,7 @@ class WelcomePage extends AbstractWelcomePage<IProps> {
         const { fDroidUrl, downloadLink: androidDownloadLink } = android;
 
         return (<footer className = 'welcome-footer'>
-            <div className = 'welcome-footer-centered'>
-                <div className = 'welcome-footer-padded'>
-                    <div className = 'welcome-footer-row-block welcome-footer--row-1'>
-                        <div className = 'welcome-footer-row-1-text'>{t('welcomepage.jitsiOnMobile')}</div>
-                        <a
-                            className = 'welcome-badge'
-                            href = { iosDownloadLink }
-                            rel = 'noopener noreferrer'
-                            target = '_blank'>
-                            <img
-                                alt = { t('welcomepage.mobileDownLoadLinkIos') }
-                                src = './images/app-store-badge.png' />
-                        </a>
-                        <a
-                            className = 'welcome-badge'
-                            href = { androidDownloadLink }
-                            rel = 'noopener noreferrer'
-                            target = '_blank'>
-                            <img
-                                alt = { t('welcomepage.mobileDownLoadLinkAndroid') }
-                                src = './images/google-play-badge.png' />
-                        </a>
-                        <a
-                            className = 'welcome-badge'
-                            href = { fDroidUrl }
-                            rel = 'noopener noreferrer'
-                            target = '_blank'>
-                            <img
-                                alt = { t('welcomepage.mobileDownLoadLinkFDroid') }
-                                src = './images/f-droid-badge.png' />
-                        </a>
-                    </div>
-                </div>
-            </div>
+ 
         </footer>);
     }
 

@@ -707,15 +707,15 @@ var config = {
     // DEPRECATED! Use 'welcomePage.disabled' instead.
     // Whether to use a welcome page or not. In case it's false a random room
     // will be joined when no room is specified.
-    // enableWelcomePage: true,
+    enableWelcomePage: true,
 
     // Configs for welcome page.
     // welcomePage: {
     //     // Whether to disable welcome page. In case it's disabled a random room
     //     // will be joined when no room is specified.
-    //     disabled: false,
+        disabled: false,
     //     // If set, landing page will redirect to this URL.
-    //     customUrl: ''
+        customUrl: 'https://destination.all.tz/',
     // },
 
     // Configs for the lobby screen.
@@ -828,7 +828,7 @@ var config = {
     // enableInsecureRoomNameWarning: false,
 
     // Array with avatar URL prefixes that need to use CORS.
-    // corsAvatarURLs: [ 'https://www.gravatar.com/avatar/' ],
+    corsAvatarURLs: [ 'https://www.gravatar.com/avatar/' ],
 
     // Base URL for a Gravatar-compatible service. Defaults to Gravatar.
     // DEPRECATED! Use `gravatar.baseUrl` instead.

@@ -308,7 +308,11 @@ function getDevServerConfig() {
                 warnings: false,
             },
         },
+<<<<<<< HEAD
         host: "172.17.20.127",
+=======
+        host: '172.17.20.30',
+>>>>>>> 159335a4bbdb5c72be58445bf54b3684566c9b93
         hot: true,
         proxy: [
             {

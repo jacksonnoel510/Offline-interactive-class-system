@@ -1,0 +1,200 @@
+/* Pre-join Page Custom Styles */
+
+/* Hide Jitsi branding */
+[class*="watermark"],
+[class*="brand"],
+[class*="powered-by"] {
+    display: none !important;
+}
+
+/* Custom pre-join container */
+.prejoin {
+    background: transparent !important;
+    font-family: 'Poppins', sans-serif !important;
+}
+
+/* Pre-join dialog box */
+.prejoin-dialog-container {
+    background: rgba(255, 255, 255, 0.08) !important;
+    backdrop-filter: blur(20px) !important;
+    border-radius: 24px !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Header */
+.prejoin-dialog-title {
+    color: white !important;
+    font-size: 1.8rem !important;
+    font-weight: 600 !important;
+    text-align: center !important;
+    margin-bottom: 5px !important;
+}
+
+.prejoin-dialog-subtitle {
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-size: 1rem !important;
+    text-align: center !important;
+    margin-bottom: 30px !important;
+}
+
+/* Room name display */
+.prejoin-room-name {
+    color: white !important;
+    font-size: 1.4rem !important;
+    font-weight: 500 !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 2px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 12px !important;
+    padding: 15px !important;
+    margin-bottom: 20px !important;
+    text-align: center !important;
+}
+
+/* Display name input */
+.prejoin-display-name-input {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 2px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 12px !important;
+    color: white !important;
+    font-size: 16px !important;
+    padding: 15px 20px !important;
+    margin-bottom: 20px !important;
+    width: 100% !important;
+    transition: all 0.3s ease !important;
+}
+
+.prejoin-display-name-input:focus {
+    border-color: #4CAF50 !important;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2) !important;
+    outline: none !important;
+    background: rgba(255, 255, 255, 0.15) !important;
+}
+
+.prejoin-display-name-input::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Video preview */
+.prejoin-preview {
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    border: 3px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
+    margin-bottom: 20px !important;
+}
+
+/* Buttons */
+.prejoin-btn {
+    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%) !important;
+    border: none !important;
+    border-radius: 25px !important;
+    color: white !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    padding: 16px 40px !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+
+.prejoin-btn:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4) !important;
+}
+
+/* Device selection */
+.prejoin-device-select {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 2px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 10px !important;
+    color: white !important;
+    padding: 12px 15px !important;
+    margin-bottom: 15px !important;
+    width: 100% !important;
+}
+
+/* Toggle switches */
+.prejoin-toggle-container {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-radius: 12px !important;
+    padding: 15px !important;
+    margin-bottom: 15px !important;
+}
+
+.prejoin-toggle-label {
+    color: white !important;
+    font-size: 0.95rem !important;
+}
+
+/* Settings button */
+.prejoin-settings-btn {
+    background: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    color: white !important;
+    border-radius: 20px !important;
+    padding: 10px 20px !important;
+    transition: all 0.3s ease !important;
+}
+
+.prejoin-settings-btn:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Loading spinner */
+.prejoin-spinner {
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    border-top-color: #4CAF50 !important;
+}
+
+/* Error messages */
+.prejoin-error {
+    background: rgba(255, 87, 87, 0.1) !important;
+    border: 1px solid rgba(255, 87, 87, 0.3) !important;
+    border-radius: 10px !important;
+    color: #ff5757 !important;
+    padding: 15px !important;
+    margin-bottom: 20px !important;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .prejoin-dialog-container {
+        margin: 10px !important;
+        padding: 20px !important;
+        border-radius: 16px !important;
+    }
+    
+    .prejoin-dialog-title {
+        font-size: 1.5rem !important;
+    }
+    
+    .prejoin-btn {
+        padding: 14px 30px !important;
+        font-size: 15px !important;
+    }
+    
+    .prejoin-display-name-input {
+        padding: 12px 15px !important;
+        font-size: 15px !important;
+    }
+}
+
+/* Custom animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.prejoin-dialog-container {
+    animation: fadeInUp 0.5s ease-out !important;
+}

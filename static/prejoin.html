@@ -3,34 +3,195 @@
     <meta charset="utf-8">
     <meta http-equiv="content-type" content="text/html;charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Custom theme color -->
+    <meta name="theme-color" content="#1a237e">
+    
+    <!-- Custom Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
     <!--#include virtual="/base.html" -->
+    
+    <!-- Stylesheets -->
     <link rel="stylesheet" href="css/all.css">
+    <!-- Custom CSS for pre-join -->
+    <link rel="stylesheet" href="../css/prejoin-custom.css">
+    
+    <!-- Custom Scripts -->
     <script>
+      // Custom initialization
+      window.addEventListener('load', function() {
+        console.log('MyConference Pre-join Page Loaded');
+        
+        // Add custom branding
+        const customBrand = document.createElement('div');
+        customBrand.id = 'custom-prejoin-brand';
+        customBrand.style.cssText = `
+          position: fixed;
+          top: 20px;
+          left: 20px;
+          z-index: 10000;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        `;
+        customBrand.innerHTML = `
+          <img src="images/my-logo.svg" alt="MyConference" style="height: 40px;">
+          <span style="color: white; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1.2rem;">
+            MyConference
+          </span>
+        `;
+        document.body.appendChild(customBrand);
+        
+        // Add custom footer
+        const customFooter = document.createElement('div');
+        customFooter.id = 'custom-prejoin-footer';
+        customFooter.style.cssText = `
+          position: fixed;
+          bottom: 0;
+          left: 0;
+          width: 100%;
+          background: rgba(0, 0, 0, 0.8);
+          color: white;
+          padding: 10px 20px;
+          text-align: center;
+          z-index: 10000;
+          font-family: 'Poppins', sans-serif;
+          font-size: 0.8rem;
+          border-top: 1px solid rgba(255,255,255,0.1);
+        `;
+        customFooter.innerHTML = `
+          <p style="margin: 0;">
+            © 2024 Your Company | Secure Video Conferencing
+          </p>
+        `;
+        document.body.appendChild(customFooter);
+        
+        // Adjust main content padding
+        setTimeout(() => {
+          const reactElement = document.getElementById('react');
+          if (reactElement) {
+            reactElement.style.paddingTop = '80px';
+            reactElement.style.paddingBottom = '40px';
+          }
+        }, 500);
+      });
+      
       window.EXCALIDRAW_ASSET_PATH = 'libs/';
       document.addEventListener('DOMContentLoaded', () => {
-          if (!JitsiMeetJS.app) {
-            return;
+        if (!JitsiMeetJS.app) {
+          return;
+        }
+
+        const url = new URL(window.location.href);
+        const params = new URLSearchParams(url.search);
+        const styleType = params.get('styleType');
+
+        JitsiMeetJS.app.renderEntryPoint({
+          Component: JitsiMeetJS.app.entryPoints.PREJOIN,
+          props: {
+            styleType
           }
-
-          const url = new URL(window.location.href);
-          const params = new URLSearchParams(url.search);
-          const styleType = params.get('styleType');
-
-          JitsiMeetJS.app.renderEntryPoint({
-              Component: JitsiMeetJS.app.entryPoints.PREJOIN,
-              props: {
-                styleType
-              }
-          })
-      })
+        });
+      });
     </script>
-    <!--#include virtual="/title.html" -->
+    
+    <!-- Custom Page Title -->
+    <title>MyConference - Join Class</title>
+    
+    <!-- Configuration -->
     <script><!--#include virtual="/config.js" --></script>
     <script><!--#include virtual="/interface_config.js" --></script>
+    
+    <!-- Libraries -->
     <script src="libs/lib-jitsi-meet.min.js?v=139"></script>
-    <script src="libs/app.bundle.min.js?v=139"></script>
+    <script src="libs/app.bundle.min.js?v=140"></script>
+    
   </head>
-  <body>
+  
+  <body style="
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1a237e 0%, #311b92 100%);
+    min-height: 100vh;
+  ">
+    
+    <!-- Custom Preloader -->
+    <div id="custom-prejoin-preloader" style="
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1a237e 0%, #311b92 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease;
+    ">
+      <div style="
+        width: 60px;
+        height: 60px;
+        border: 4px solid rgba(255,255,255,0.2);
+        border-top: 4px solid #4CAF50;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 20px;
+      "></div>
+      <h3 style="
+        color: white;
+        margin-bottom: 10px;
+      ">Preparing Meeting...</h3>
+      <p style="
+        color: rgba(255,255,255,0.7);
+      ">Loading your audio/video devices</p>
+      <style>
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+      </style>
+    </div>
+    
+    <!-- Main React Container -->
     <div id="react" role="main"></div>
+    
+    <!-- Custom Scripts -->
+    <script>
+      // Hide preloader when app loads
+      setTimeout(() => {
+        const preloader = document.getElementById('custom-prejoin-preloader');
+        if (preloader) {
+          preloader.style.opacity = '0';
+          setTimeout(() => {
+            preloader.style.display = 'none';
+          }, 500);
+        }
+      }, 1500);
+      
+      // Custom keyboard shortcuts
+      document.addEventListener('keydown', function(e) {
+        // Ctrl/Cmd + Enter to join meeting
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          const joinButton = document.querySelector('[data-testid="prejoin.joinMeeting"]');
+          if (joinButton) {
+            joinButton.click();
+          }
+        }
+        
+        // Esc to go back
+        if (e.key === 'Escape') {
+          if (window.history.length > 1) {
+            window.history.back();
+          } else {
+            window.location.href = '/';
+          }
+        }
+      });
+    </script>
+    
   </body>
 </html>

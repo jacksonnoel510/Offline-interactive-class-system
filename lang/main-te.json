@@ -972,8 +972,13 @@
         "getHelp": "సహాయం పొందండి",
         "go": "వెళ్ళు",
         "goSmall": "వెళ్ళు",
+<<<<<<< HEAD
         "headerSubtitle": "Secure and high quality class",
         "headerTitle": "జిత్సి మీట్",
+=======
+        "headerSubtitle": "Have your classes Offline with OICS",
+        "headerTitle": "OICS",
+>>>>>>> 159335a4bbdb5c72be58445bf54b3684566c9b93
         "info": "డయలింగ్ సమాచారం",
         "jitsiOnMobile": "Jitsi on mobile – download our apps and start a meeting from anywhere",
         "join": "CREATE / JOIN",
