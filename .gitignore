@@ -115,6 +115,6 @@ react-native-sdk/service
 react-native-sdk/sounds
 
 # tests
-tests/.env
+# tests/.env
 test-results
 

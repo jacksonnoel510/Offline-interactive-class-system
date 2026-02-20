@@ -34,7 +34,7 @@ var config = {
         domain: 'meet.jitsi',
 
         // When using authentication, domain for guest users.
-        anonymousdomain: 'guest.meet.jitsi',
+        // anonymousdomain: 'guest.meet.jitsi',
 
         // Focus component domain
         focus: 'focus.meet.jitsi',
@@ -52,7 +52,7 @@ var config = {
     // websocketKeepAliveUrl: 'https://jitsi-meet.example.com/' + subdir + '_unlock',
 
     // Whether BOSH should be preferred over WebSocket if both are configured.
-    // preferBosh: false,
+    preferBosh: true,
 
     // The real JID of focus participant - can be overridden here
     // Do not change username - FIXME: Make focus username configurable
@@ -86,7 +86,7 @@ var config = {
 
         // Enables use of getDisplayMedia in electron
         // electronUseGetDisplayMedia: false,
-
+        // forceJVBConnection: true
         // Enables AV1 codec for FF. Note: By default it is disabled.
         // enableAV1ForFF: false,
 
@@ -1128,11 +1128,11 @@ var config = {
         // backToP2PDelay: 5,
 
         // The STUN servers that will be used in the peer to peer connections
-        stunServers: [
-
-            // { urls: 'stun:jitsi-meet.example.com:3478' },
-            { urls: 'stun:meet-jit-si-turnrelay.jitsi.net:443' },
-        ],
+       stunServers: [
+        { urls: 'stun:stun.l.google.com:19302' },
+        { urls: 'stun:stun1.l.google.com:19302' },
+        { urls: 'stun:stun2.l.google.com:19302' }
+    ]
     },
 
     analytics: {

@@ -74,6 +74,11 @@ function devServerProxyBypass({ path }) {
 
     console.log('🔍 Request path:', tpath);
 
+if (tpath === '/http-bind') {
+    console.log('🔄 Proxying BOSH request to backend');
+    return undefined;
+}
+
     // Handle room paths - serve index.html for any path that looks like a room
     // Room paths are typically single segments without extensions
     if (tpath !== '/' &&
@@ -125,6 +130,8 @@ function devServerProxyBypass({ path }) {
         return tpath;
     }
 
+
+
     if (tpath.startsWith('/libs/')) {
         if (tpath.endsWith('.min.js') && !fs.existsSync(join(process.cwd(), tpath))) {
             const newPath = tpath.replace('.min.js', '.js');
@@ -135,7 +142,7 @@ function devServerProxyBypass({ path }) {
         return tpath;
     }
 
-    // For XMPP/API paths, let the proxy handle them
+    // For XMPP/API paths, let the proxy handle themF
     console.log('🔄 Proxying to backend:', tpath);
     return undefined;
 }
@@ -301,6 +308,7 @@ function getConfig(options = {}) {
  * @returns {Object} the dev server configuration.
  */
 function getDevServerConfig() {
+
     return {
         client: {
             overlay: {
@@ -310,17 +318,50 @@ function getDevServerConfig() {
         },
         host: "172.17.20.127",
         hot: true,
-        proxy: [
-            {
-                context: ["/"],
-                bypass: devServerProxyBypass,
-                secure: false,
-                target: devServerProxyTarget,
-                headers: {
-                    Host: new URL(devServerProxyTarget).host,
-                },
-            },
-        ],
+proxy: [
+  {
+    context: ["/"],
+    bypass: devServerProxyBypass,
+    secure: false,
+    target: devServerProxyTarget,
+    headers: {
+      Host: new URL(devServerProxyTarget).host,
+    },
+    onProxyReq: (proxyReq, req, res) => {
+      // Log when any request is proxied
+      console.log(`🔄 Proxying: ${req.method} ${req.url}`);
+
+      // Specifically handle BOSH requests
+      if (req.url === '/http-bind' || req.url.startsWith('/http-bind?')) {
+        console.log('📦 BOSH Request detected!');
+
+        // Collect the request body
+        let body = [];
+        req.on('data', (chunk) => {
+          body.push(chunk);
+        }).on('end', () => {
+          body = Buffer.concat(body).toString();
+          if (body) {
+            console.log('📦 BOSH Body:', body.substring(0, 200)); // First 200 chars
+          } else {
+            console.log('📦 BOSH Body: (empty)');
+          }
+        });
+      }
+    },
+
+    onError: (err, req, res) => {
+      console.error('❌ Proxy error:', err);
+    },
+    onProxyRes: (proxyRes, req, res) => {
+  if (req.url === '/http-bind' || req.url.startsWith('/http-bind?')) {
+    console.log(`📦 BOSH Response status: ${proxyRes.message}`);
+    console.log(`📦 BOSH Response status: ${proxyRes.statusCode}`);
+  }
+}
+  }
+],
+
         server: process.env.CODESPACES ? "http" : "https",
         static: {
             directory: process.cwd(),
@@ -356,7 +397,7 @@ module.exports = (_env, argv) => {
             entry: {
                 "app.bundle": "./app.js",
             },
-            devServer: isProduction ? {} : getDevServerConfig(),
+            devServer: getDevServerConfig(),
             plugins: [
                 ...config.plugins,
                 ...getBundleAnalyzerPlugin(analyzeBundle, "app"),
