@@ -1,0 +1,50 @@
+services:
+  prosody:
+    image: jitsi/prosody:stable
+    restart: unless-stopped
+    ports:
+      - "5222:5222"   # XMPP client connections
+      - "5280:5280"   # HTTP admin / BOSH
+    environment:
+      - XMPP_DOMAIN=meet.jitsi
+      - XMPP_AUTH_DOMAIN=auth.meet.jitsi
+      - XMPP_INTERNAL_MUC_DOMAIN=internal-muc.meet.jitsi
+      - XMPP_MUC_DOMAIN=conference.meet.jitsi  
+      - XMPP_RECORDER_DOMAIN=recorder.meet.jitsi
+      - JICOFO_AUTH_PASSWORD=${JICOFO_AUTH_PASSWORD}
+      - JVB_AUTH_PASSWORD=${JVB_AUTH_PASSWORD}
+      - TZ=${TZ}
+    networks:
+      - meet.jitsi
+
+  jicofo:
+    image: jitsi/jicofo:stable
+    restart: unless-stopped
+    environment:
+      - JICOFO_COMPONENT_SECRET=${JICOFO_COMPONENT_SECRET}  # Must match Prosody focus component secret
+      - JICOFO_AUTH_PASSWORD=${JICOFO_AUTH_PASSWORD}        # Must match Prosody
+      - XMPP_SERVER=prosody
+      - XMPP_PORT=5222
+      - TZ=${TZ}
+    depends_on:
+      - prosody
+    networks:
+      - meet.jitsi
+
+  jvb:
+    image: jitsi/jvb:stable
+    restart: unless-stopped
+    environment:
+      - JVB_AUTH_PASSWORD=${JVB_AUTH_PASSWORD}
+      - XMPP_SERVER=prosody
+      - XMPP_PORT=5222
+      - JVB_BREWERY_MUC=jvbbrewery@internal-muc.meet.jitsi
+      - TZ=${TZ}
+    depends_on:
+      - prosody
+    networks:
+      - meet.jitsi
+
+networks:
+  meet.jitsi:
+    driver: bridge
