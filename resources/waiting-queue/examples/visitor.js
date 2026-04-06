@@ -1,7 +1,7 @@
 const token = 'JWT_TOKEN_GOES_HERE'
 
 const stompClient = new StompJs.Client({
-    brokerURL: 'ws://172.17.20.30:8060/waiting-queue/visitor/websocket',
+    brokerURL: 'ws://localhost:8060/waiting-queue/visitor/websocket',
 });
 
 stompClient.onWebSocketError = (error) => {

@@ -1,3 +1,4 @@
+
 /* global __dirname */
 
 const CircularDependencyPlugin = require('circular-dependency-plugin');
@@ -12,7 +13,7 @@ const { BundleAnalyzerPlugin } = require('webpack-bundle-analyzer');
  * development with webpack-dev-server.
  */
 const devServerProxyTarget
-    = process.env.WEBPACK_DEV_SERVER_PROXY_TARGET || 'https://alpha.jitsi.net';
+    = process.env.WEBPACK_DEV_SERVER_PROXY_TARGET || 'https://meet.jit.si';
 
 /**
  * Build a Performance configuration object for the given size.
@@ -251,23 +252,28 @@ function getConfig(options = {}) {
  */
 function getDevServerConfig() {
     return {
+        allowedHosts: 'all',
         client: {
             overlay: {
                 errors: true,
                 warnings: false
             }
         },
-        host: '172.17.20.30',
+        compress: true,
+        devMiddleware: {
+            publicPath: '/libs/',
+            writeToDisk: true
+        },
+        host: '127.0.0.1',
         hot: true,
+        port: 8080,
         proxy: [
             {
-                context: [ '/' ],
+                context: () => true,
                 bypass: devServerProxyBypass,
                 secure: false,
                 target: devServerProxyTarget,
-                headers: {
-                    'Host': new URL(devServerProxyTarget).host
-                }
+                changeOrigin: true
             }
         ],
         server: process.env.CODESPACES ? 'http' : 'https',
