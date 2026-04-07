@@ -39,21 +39,12 @@
     </Location>
 
     ProxyPreserveHost on
-<<<<<<< HEAD:doc/debian/jitsi-meet/jitsi-meet.example-apache
     ProxyPass /http-bind http://localhost:5280/http-bind
     ProxyPassReverse /http-bind http://localhost:5280/http-bind
     ProxyPass /xmpp-websocket ws://localhost:5280/xmpp-websocket
     ProxyPassReverse /xmpp-websocket ws://localhost:5280/xmpp-websocket
     ProxyPass /colibri-ws/default-id ws://localhost:9090/colibri-ws/default-id
     ProxyPassReverse /colibri-ws/default-id ws://localhost:9090/colibri-ws/default-id
-=======
-    ProxyPass /http-bind http://172.17.20.127:5280/http-bind
-    ProxyPassReverse /http-bind http://172.17.20.127:5280/http-bind
-    ProxyPass /xmpp-websocket ws://172.17.20.127:5280/xmpp-websocket
-    ProxyPassReverse /xmpp-websocket ws://172.17.20.127:5280/xmpp-websocket
-    ProxyPass /colibri-ws/default-id ws://172.17.20.127:9090/colibri-ws/default-id
-    ProxyPassReverse /colibri-ws/default-id ws://172.17.20.127:9090/colibri-ws/default-id
->>>>>>> 25a63ef5a1e30b5383d6c4bf15e62df3cb23161e:FRONTED/doc/debian/jitsi-meet/jitsi-meet.example-apache
 
     RewriteEngine on
     RewriteRule ^/([a-zA-Z0-9]+)$ /index.html

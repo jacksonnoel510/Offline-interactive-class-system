@@ -11,7 +11,7 @@ const { BundleAnalyzerPlugin } = require("webpack-bundle-analyzer");
  * The URL of the Jitsi Meet deployment to be proxy to in the context of
  * development with webpack-dev-server.
  */
-const devServerProxyTarget = process.env.WEBPACK_DEV_SERVER_PROXY_TARGET || "http://172.17.20.127:5280";
+const devServerProxyTarget = process.env.WEBPACK_DEV_SERVER_PROXY_TARGET || "http://localhost:5280";
 
 /**
  * Build a Performance configuration object for the given size.
@@ -316,7 +316,7 @@ function getDevServerConfig() {
                 warnings: false,
             },
         },
-        host: "172.17.20.127",
+        host: "localhost",
         hot: true,
 proxy: [
   {

@@ -43,12 +43,13 @@ var interfaceConfig = {
     AUDIO_LEVEL_SECONDARY_COLOR: 'rgba(76, 175, 80, 0.3)',
 
     // ==================== TOOLBAR & CONTROLS ====================
-    // Custom toolbar buttons (only essential ones)
+    // Custom toolbar buttons (educational focus)
     TOOLBAR_BUTTONS: [
         'microphone', 'camera', 'closedcaptions', 'desktop', 'fullscreen',
         'hangup', 'chat', 'recording', 'settings', 'raisehand',
         'videoquality', 'filmstrip', 'invite', 'stats', 'shortcuts',
-        'tileview', 'download', 'help', 'security'
+        'tileview', 'download', 'help', 'security', 'whiteboard',
+        'etherpad', 'sharedvideo', 'mute-everyone', 'mute-video-everyone'
     ],
 
     // Settings sections
@@ -66,13 +67,14 @@ var interfaceConfig = {
     MAXIMUM_ZOOMING_COEFFICIENT: 1.3,
 
     // ==================== NOTIFICATIONS & UI ELEMENTS ====================
-    // Disable notifications
-    DISABLE_JOIN_LEAVE_NOTIFICATIONS: true,
-    DISABLE_PRESENCE_STATUS: true,
+    // Enable notifications for classroom events
+    DISABLE_JOIN_LEAVE_NOTIFICATIONS: false,
+    // Enable presence status for classroom monitoring
+    DISABLE_PRESENCE_STATUS: false,
     DISABLE_DOMINANT_SPEAKER_INDICATOR: false,
 
-    // Transcription
-    DISABLE_TRANSCRIPTION_SUBTITLES: true,
+    // Transcription - enable subtitles for accessibility
+    DISABLE_TRANSCRIPTION_SUBTITLES: false,
 
     // Video background
     DISABLE_VIDEO_BACKGROUND: false,

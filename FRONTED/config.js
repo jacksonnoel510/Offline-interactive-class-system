@@ -122,8 +122,8 @@ var config = {
         // showSpotConsentDialog: false,
     },
 
-    // Disables moderator indicators.
-    // disableModeratorIndicator: false,
+    // Enable moderator indicators - important for classroom hierarchy
+    disableModeratorIndicator: false,
 
     // Disables the reactions feature.
     // disableReactions: true,
@@ -135,16 +135,16 @@ var config = {
     // disableReactionsInChat: false,
 
     // Disables polls feature.
-    // disablePolls: false,
+    disablePolls: false,
 
-    // Disables chat feature entirely including notifications, sounds, and private messages.
-    // disableChat: false,
+    // Enable chat feature for classroom communication
+    disableChat: false,
 
     // Disables demote button from self-view
     // disableSelfDemote: false,
 
-    // Disables self-view tile. (hides it from tile view and from filmstrip)
-    // disableSelfView: false,
+    // Allow students to see themselves during class
+    disableSelfView: false,
 
     // Disables self-view settings in UI
     // disableSelfViewSettings: false,
@@ -178,7 +178,8 @@ var config = {
     // Audio
 
     // Disable measuring of audio levels.
-    // disableAudioLevels: false,
+    // Enable audio levels - teachers can see who is speaking
+    disableAudioLevels: false,
 
     // audioLevelsInterval: 200,
 
@@ -207,7 +208,8 @@ var config = {
     // startAudioOnly: false,
 
     // Every participant after the Nth will start audio muted.
-    // startAudioMuted: 10,
+    // Start audio muted for students (teacher can unmute individual students)
+    startAudioMuted: 10,
 
     // Start calls with audio muted. Unlike the option above, this one is only
     // applied locally. FIXME: having these 2 options is confusing.
@@ -305,7 +307,8 @@ var config = {
     //     disableRemoveRaisedHandOnFocus: false,
     // },
 
-    // speakerStats: {
+    // Enable speaker statistics for classroom engagement tracking
+    speakerStats: {
     //     // Specifies whether the speaker stats is enable or not.
     //     disabled: false,
 
@@ -321,7 +324,7 @@ var config = {
     //         'name',
     //         'hasLeft',
     //     ],
-    // },
+     },
 
     // DEPRECATED. Please use speakerStats.disableSearch instead.
     // Specifies whether there will be a search field in speaker stats or not
@@ -337,7 +340,8 @@ var config = {
 
     // How many participants while in the tile view mode, before the receiving video quality is reduced from HD to SD.
     // Use -1 to disable.
-    // maxFullResolutionParticipants: 2,
+    // Show full resolution for teachers and main participants in classroom
+    maxFullResolutionParticipants: 4,
 
     // w3c spec-compliant video constraints to use for video capture. Currently
     // used by browsers that return true from lib-jitsi-meet's
@@ -358,7 +362,8 @@ var config = {
     // disableSimulcast: false,
 
     // Every participant after the Nth will start video muted.
-    // startVideoMuted: 10,
+    // Start video muted for students to manage bandwidth and distraction
+    startVideoMuted: 10,
 
     // Start calls with video muted. Unlike the option above, this one is only
     // applied locally. FIXME: having these 2 options is confusing.
@@ -400,7 +405,8 @@ var config = {
     // },
 
     // configuration for all things recording related. Existing settings will be migrated here in the future.
-    // recordings: {
+    // Enable recordings for classroom sessions - students can review later
+    recordings: {
     //    // IF true (default) recording audio and video is selected by default in the recording dialog.
     //    // recordAudioAndVideo: true,
     //    // If true, shows a notification at the start of the meeting with a call to action button
@@ -418,7 +424,7 @@ var config = {
     //    // skipConsentInMeeting: true,
     //    // Link for the recording consent dialog's "Learn more" link.
     //    // consentLearnMoreLink: 'https://jitsi.org/meet/consent',
-    // },
+    },
 
     // recordingService: {
     //     // When integrations like dropbox are enabled only that will be shown,
@@ -483,45 +489,32 @@ var config = {
     // DEPRECATED. Use transcription.autoTranscribeOnRecord instead.
     // autoCaptionOnRecord: false,
 
-    // Transcription options.
-    // transcription: {
-    //     // Whether the feature should be enabled or not.
-    //     enabled: false,
+    // Enable transcription for accessibility and learning support
+    transcription: {
+        // Whether the feature should be enabled or not.
+        enabled: true,
 
-    //     // Translation languages.
-    //     // Available languages can be found in
-    //     // ./lang/translation-languages.json.
-    //     translationLanguages: ['en', 'es', 'fr', 'ro'],
+        // Translation languages.
+        translationLanguages: ['en', 'es', 'fr', 'de', 'pt', 'ja', 'zh', 'ar'],
 
-    //     // Important languages to show on the top of the language list.
-    //     translationLanguagesHead: ['en'],
+        // Important languages to show on the top of the language list.
+        translationLanguagesHead: ['en'],
 
-    //     // If true transcriber will use the application language.
-    //     // The application language is either explicitly set by participants in their settings or automatically
-    //     // detected based on the environment, e.g. if the app is opened in a chrome instance which
-    //     // is using french as its default language then transcriptions for that participant will be in french.
-    //     // Defaults to true.
-    //     useAppLanguage: true,
+        // Use application language for transcription
+        useAppLanguage: true,
 
-    //     // Transcriber language. This settings will only work if "useAppLanguage"
-    //     // is explicitly set to false.
-    //     // Available languages can be found in
-    //     // ./src/react/features/transcribing/transcriber-langs.json.
-    //     preferredLanguage: 'en-US',
+        // Preferred transcription language
+        preferredLanguage: 'en-US',
 
-    //     // Enables automatic turning on transcribing when recording is started
-    //     autoTranscribeOnRecord: false,
+        // Automatically transcribe when recording starts
+        autoTranscribeOnRecord: true,
 
-    //     // Enables automatic request of subtitles when transcriber is present in the meeting, uses the default
-    //     // language that is set
-    //     autoCaptionOnTranscribe: false,
-    //
-    //     // Disables everything related to closed captions - the tab in the chat area, the button in the menu,
-    //     // subtitles on stage and the "Show subtitles on stage" checkbox in the settings.
-    //     // Note: Starting transcriptions from the recording dialog will still work.
-    //     disableClosedCaptions: false,
+        // Automatically show captions when transcriber is present
+        autoCaptionOnTranscribe: true,
 
-    // },
+        // Do not disable closed captions
+        disableClosedCaptions: false,
+    },
 
     // Misc
 
@@ -699,7 +692,8 @@ var config = {
     // hideAddRoomButton: false,
 
     // Require users to always specify a display name.
-    // requireDisplayName: true,
+    // Require display name for attendance tracking and classroom management
+    requireDisplayName: true,
 
     // Enables webhid functionality for Audio.
     // enableWebHIDFeature: false,
@@ -1484,14 +1478,14 @@ var config = {
     // },
 
     // Options related to the breakout rooms feature.
-    // breakoutRooms: {
-    //     // Hides the add breakout room button. This replaces `hideAddRoomButton`.
-    //     hideAddRoomButton: false,
-    //     // Hides the auto assign participants button.
-    //     hideAutoAssignButton: false,
-    //     // Hides the join breakout room button.
-    //     hideJoinRoomButton: false,
-    // },
+    breakoutRooms: {
+        // Hides the add breakout room button. This replaces `hideAddRoomButton`.
+        hideAddRoomButton: false,
+        // Hides the auto assign participants button.
+        hideAutoAssignButton: false,
+        // Hides the join breakout room button.
+        hideJoinRoomButton: false,
+    },
 
     // When true, virtual background feature will be disabled.
     // disableVirtualBackground: false,
@@ -1560,7 +1554,7 @@ var config = {
     //
     // If set, add a "Open shared document" link to the bottom right menu that
     // will open an etherpad document.
-    // etherpad_base: 'https://your-etherpad-installati.on/p/',
+    etherpad_base: 'http://etherpad.meet.jitsi:9001/p/',
 
     // To enable information about dial-in access to meetings you need to provide
     // dialInNumbersUrl and dialInConfCodeUrl.
@@ -1642,7 +1636,8 @@ var config = {
     // displayJids: true,
 
     // Enables disables talk while muted detection.
-    // enableTalkWhileMuted: true,
+    // Notify teacher when muted students try to talk
+    enableTalkWhileMuted: true,
 
     // Sets the peer connection ICE transport policy to "relay".
     // forceTurnRelay: true,
@@ -1857,18 +1852,16 @@ var config = {
     // defaultLogoUrl: 'images/watermark.svg',
 
     // Settings for the Excalidraw whiteboard integration.
-    // whiteboard: {
-    //     // Whether the feature is enabled or not.
-    //     enabled: true,
-    //     // The server used to support whiteboard collaboration.
-    //     // https://github.com/jitsi/excalidraw-backend
-    //     collabServerBaseUrl: 'https://excalidraw-backend.example.com',
-    //     // The user access limit to the whiteboard, introduced as a means
-    //     // to control the performance.
-    //     userLimit: 25,
-    //     // The url for more info about the whiteboard and its usage limitations.
-    //     limitUrl: 'https://example.com/blog/whiteboard-limits',
-    // },
+    whiteboard: {
+        // Whether the feature is enabled or not.
+        enabled: true,
+        // The server used to support whiteboard collaboration.
+        // https://github.com/jitsi/excalidraw-backend
+        collabServerBaseUrl: 'http://whiteboard.meet.jitsi',
+        // The user access limit to the whiteboard, introduced as a means
+        // to control the performance.
+        userLimit: 25,
+    },
 
     // The watchRTC initialize config params as described :
     // https://testrtc.com/docs/installing-the-watchrtc-javascript-sdk/#h-set-up-the-sdk
@@ -1922,8 +1915,8 @@ var config = {
 };
 
 // Set the default values for JaaS customers
-if (enableJaaS) {
-    config.dialInNumbersUrl = 'https://conference-mapper.jitsi.net/v1/access/dids';
-    config.dialInConfCodeUrl = 'https://conference-mapper.jitsi.net/v1/access';
-    config.roomPasswordNumberOfDigits = 10; // skip re-adding it (do not remove comment)
-}
+// if (enableJaaS) {
+//     config.dialInNumbersUrl = 'https://conference-mapper.jitsi.net/v1/access/dids';
+//     config.dialInConfCodeUrl = 'https://conference-mapper.jitsi.net/v1/access';
+//     config.roomPasswordNumberOfDigits = 10; // skip re-adding it (do not remove comment)
+// }

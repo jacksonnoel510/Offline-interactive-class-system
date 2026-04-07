@@ -31,11 +31,7 @@ case "$1" in
         db_get jitsi-videobridge/jvb-hostname
         if [ -z "$RET" ] ; then
             # server hostname
-<<<<<<< HEAD:debian/jitsi-meet-prosody.postinst
             db_set jitsi-videobridge/jvb-hostname "localhost"
-=======
-            db_set jitsi-videobridge/jvb-hostname "172.17.20.127"
->>>>>>> 25a63ef5a1e30b5383d6c4bf15e62df3cb23161e:FRONTED/debian/jitsi-meet-prosody.postinst
             db_input critical jitsi-videobridge/jvb-hostname || true
             db_go
         fi
