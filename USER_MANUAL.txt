@@ -1,0 +1,237 @@
+================================================================================
+                OICS (OFFLINE INTERACTIVE CLASS SYSTEM) - USER MANUAL
+================================================================================
+
+This manual provides step-by-step instructions for setting up and running the
+OICS (Offline Interactive Class System) project. OICS enables interactive online
+classes with real-time communication, screen sharing, and collaborative features
+in offline environments.
+
+================================================================================
+                                PREREQUISITES
+================================================================================
+
+Before starting, ensure you have the following installed:
+
+1. Docker and Docker Compose
+   - Download from: https://www.docker.com/products/docker-desktop
+   - Verify installation: docker --version
+
+2. Node.js (version 16 or higher)
+   - Download from: https://nodejs.org/
+   - Verify installation: node --version
+
+3. Git
+   - Download from: https://git-scm.com/
+   - Verify installation: git --version
+
+================================================================================
+                            PROJECT STRUCTURE
+================================================================================
+
+OICS_JTSI/
+├── BACKEND/          # Docker-based OICS backend services
+│   ├── docker-compose.yml
+│   ├── .env          # Environment configuration
+│   └── ...
+└── FRONTED/          # React-based frontend application
+    ├── package.json
+    ├── webpack.config.js
+    ├── dev-server.js
+    └── ...
+
+================================================================================
+                            BACKEND SETUP
+================================================================================
+
+Step 1: Navigate to Backend Directory
+-------------------------------------
+Open PowerShell/Command Prompt and navigate to the backend folder:
+
+cd "C:\Users\EMILIANA EMMANUEL\OICS_JTSI\BACKEND"
+
+Step 2: Configure Environment
+-----------------------------
+1. Copy the environment template:
+   Copy-Item env.example .env
+
+2. Edit the .env file and set the required passwords:
+   - JICOFO_AUTH_PASSWORD=your_password_here
+   - JVB_AUTH_PASSWORD=your_password_here
+   - JICOFO_COMPONENT_SECRET=your_secret_here
+   - TZ=UTC
+
+   Note: Use strong, unique passwords for security.
+
+Step 3: Start Backend Services
+-----------------------------
+Run the following command to start all backend services:
+
+docker compose up -d
+
+This will start the core OICS services:
+- Prosody (XMPP server) - Port 5222, 5280
+- Jicofo (Conference focus) - Internal
+- JVB (Video bridge) - Internal
+
+Step 4: Verify Backend is Running
+---------------------------------
+Check if services are running:
+
+docker compose ps
+
+You should see 3 containers running:
+- backend-prosody-1 (Up)
+- backend-jicofo-1 (Up)
+- backend-jvb-1 (Up)
+
+Step 5: Access Prosody Web Interface
+-----------------------------------
+Open your browser and go to:
+http://localhost:5280/
+
+This provides the Prosody admin interface and BOSH endpoint.
+
+================================================================================
+                            FRONTEND SETUP
+================================================================================
+
+Step 1: Navigate to Frontend Directory
+-------------------------------------
+Open a new PowerShell/Command Prompt window and navigate to frontend:
+
+cd "C:\Users\EMILIANA EMMANUEL\OICS_JTSI\FRONTED"
+
+Step 2: Install Dependencies
+---------------------------
+Install all required Node.js packages:
+
+npm install
+
+Note: This may take several minutes. If you encounter peer dependency conflicts,
+try: npm install --legacy-peer-deps
+
+Step 3: Start Development Server
+-------------------------------
+Start the webpack development server:
+
+npm run start
+
+The server will:
+1. Build and deploy CSS
+2. Copy required assets (libs, models, etc.)
+3. Start webpack dev server on https://127.0.0.1:8080/
+
+Step 4: Verify Frontend is Running
+----------------------------------
+Look for these messages in the output:
+- "✅ Setup complete!"
+- "[webpack-dev-server] Project is running at:"
+- "[webpack-dev-server] Loopback: https://127.0.0.1:8080/"
+- "[HPM] Proxy created: /  -> http://localhost:5280"
+
+================================================================================
+                            TESTING THE CLASS SYSTEM
+================================================================================
+
+Step 1: Access the Class System
+-------------------------------
+Open your browser and go to:
+https://127.0.0.1:8080/
+
+Note: The connection uses HTTPS. You may need to accept the self-signed certificate.
+
+Step 2: Test Interactive Class Features
+-----------------------------------------
+1. Enter a class name (e.g., "math101")
+2. Click "Join Class"
+3. Grant camera/microphone permissions when prompted
+4. Test interactive teaching features (screen sharing, whiteboard, etc.)
+
+Step 3: Verify Backend Connection
+--------------------------------
+1. Open browser developer tools (F12)
+2. Go to Network tab
+3. Look for requests to "/http-bind" - these should go to localhost:5280
+4. Check console for any connection errors
+
+================================================================================
+                            STOPPING SERVICES
+================================================================================
+
+Stop Backend Services:
+---------------------
+cd "C:\Users\EMILIANA EMMANUEL\OICS_JTSI\BACKEND"
+docker compose down
+
+Stop Frontend Server:
+--------------------
+Press Ctrl+C in the frontend terminal window
+
+================================================================================
+                            TROUBLESHOOTING
+================================================================================
+
+Common Issues and Solutions:
+
+1. "SASS compilation failed"
+   - Install Ruby and Sass: gem install sass
+   - Or ignore and continue (CSS will still work)
+
+2. "Directory not found" warnings
+   - These are optional components, the core functionality will work
+
+3. "SSL certificate" warnings
+   - Accept the self-signed certificate in your browser
+
+4. Class system not connecting to backend
+   - Ensure backend is running: docker compose ps
+   - Check proxy target in dev-server.js is "http://localhost:5280"
+   - Verify port 5280 is accessible
+
+5. Port conflicts
+   - Check if ports 5222, 5280, 8080 are available
+   - Use: netstat -an | find "5280"
+
+6. Docker permission issues
+   - Ensure Docker Desktop is running
+   - Try running PowerShell as Administrator
+
+================================================================================
+                            ADDITIONAL FEATURES
+================================================================================
+
+Optional Backend Services:
+-------------------------
+The project includes additional services for enhanced class functionality:
+
+- Etherpad: Collaborative document editing for class notes
+- Grafana: Class performance monitoring dashboards
+- Jibri: Class recording/streaming for later review
+- Jigasi: SIP gateway for external participant access
+
+To start all services:
+docker compose -f docker-compose.yml -f etherpad.yml -f grafana.yml -f jibri.yml -f jigasi.yml up -d
+
+================================================================================
+                            DEVELOPMENT NOTES
+================================================================================
+
+- Frontend runs on HTTPS for security (WebRTC requirement)
+- Backend uses Docker for easy deployment and isolation
+- Configuration files are in .env (backend) and config.js (frontend)
+- Logs can be viewed with: docker compose logs -f [service_name]
+
+================================================================================
+                            SUPPORT
+================================================================================
+
+For issues:
+1. Check the troubleshooting section above
+2. Verify all prerequisites are installed
+3. Ensure no port conflicts
+4. Check Docker and Node.js versions
+
+Project based on Jitsi Meet - Adapted for OICS (Offline Interactive Class System)
+
+================================================================================
