@@ -1,0 +1,85 @@
+services:
+  prosody:
+    ports:
+      - "5222:5222"
+      - "5280:5280"
+      - "5281:5281"
+    networks:
+      meet.jitsi:
+        aliases:
+          - xmpp.meet.jitsi
+          - auth.meet.jitsi
+          - internal-muc.meet.jitsi
+          - conference.meet.jitsi
+          - focus.meet.jitsi
+          - lobby.meet.jitsi
+          - breakout.meet.jitsi
+    environment:
+      - XMPP_FOCUS_COMPONENT_JID=focus.meet.jitsi
+      - XMPP_FOCUS_COMPONENT_SECRET=${JICOFO_COMPONENT_SECRET}
+      # Enable BOSH module
+      - PROSODY_MODULES=bosh
+
+  jicofo:
+    depends_on:
+      - prosody
+    ports:
+      - "8888:8888"
+    networks:
+      meet.jitsi:
+        aliases:
+          - focus.meet.jitsi
+    environment:
+      # XMPP Settings
+      - XMPP_SERVER=xmpp.meet.jitsi
+      - XMPP_PORT=5222
+      - XMPP_DOMAIN=meet.jitsi
+      - XMPP_AUTH_DOMAIN=auth.meet.jitsi
+      - XMPP_INTERNAL_MUC_DOMAIN=internal-muc.meet.jitsi
+
+      # Authentication
+      - JICOFO_AUTH_PASSWORD=${JICOFO_AUTH_PASSWORD}
+      - JICOFO_COMPONENT_SECRET=${JICOFO_COMPONENT_SECRET}
+
+      # JVB Configuration - CRITICAL! Make sure Jicofo knows where to find JVBs
+      - JVB_BREWERY_MUC=jvbbrewery
+
+      # Jicofo specific - Force bind to all interfaces
+      - JICOFO_HOST=0.0.0.0
+      - JICOFO_PORT=8888
+      - PUBLIC_URL=https://172.17.20.127:5280
+
+      # Jicofo options
+      - JICOFO_ENABLE_AUTH=1
+      - JICOFO_AUTH_TYPE=xmpp
+
+      # Force Jicofo to wait for bridges
+      - JICOFO_ENABLE_HEALTH_CHECKS=true
+      - JICOFO_HEALTH_CHECKS_INTERVAL=5000
+
+      # Misc
+      - TZ=${TZ}
+
+  jvb:
+    ports:
+      - "10000:10000/udp"
+      - "8080:8080"
+    networks:
+      meet.jitsi:
+        aliases:
+          - jvb.meet.jitsi
+    environment:
+    - JVB_AUTH_PASSWORD=${JVB_AUTH_PASSWORD}
+    - JVB_BREWERY_MUC=jvbbrewery
+    - JVB_ADVERTISE_IPS=${JVB_ADVERTISE_IPS}
+    - TZ=${TZ}
+    # Mount the config directory but we'll fix the file on host
+    volumes:
+      - ${CONFIG}/jvb:/config:Z
+
+networks:
+  meet.jitsi:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.19.0.0/16

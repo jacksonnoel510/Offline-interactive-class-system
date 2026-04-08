@@ -72,78 +72,84 @@ function getBundleAnalyzerPlugin(analyzeBundle, name) {
 function devServerProxyBypass({ path }) {
     let tpath = path;
 
-    console.log('🔍 Request path:', tpath);
+    console.log("🔍 Request path:", tpath);
 
-if (tpath === '/http-bind') {
-    console.log('🔄 Proxying BOSH request to backend');
-    return undefined;
-}
+    if (tpath === "/http-bind") {
+        console.log("🔄 Proxying BOSH request to backend");
+        return undefined;
+    }
 
     // Handle room paths - serve index.html for any path that looks like a room
     // Room paths are typically single segments without extensions
-    if (tpath !== '/' &&
-        !tpath.includes('.') &&
-        !tpath.startsWith('/css/') &&
-        !tpath.startsWith('/libs/') &&
-        !tpath.startsWith('/static/') &&
-        !tpath.startsWith('/images/') &&
-        !tpath.startsWith('/sounds/') &&
-        !tpath.startsWith('/fonts/') &&
-        tpath !== '/config.js' &&
-        tpath !== '/interface_config.js' &&
-        tpath !== '/pwa-worker.js' &&        // ADD THIS
-        tpath !== '/manifest.json') {         // ADD THIS
+    if (
+        tpath !== "/" &&
+        !tpath.includes(".") &&
+        !tpath.startsWith("/css/") &&
+        !tpath.startsWith("/libs/") &&
+        !tpath.startsWith("/static/") &&
+        !tpath.startsWith("/images/") &&
+        !tpath.startsWith("/sounds/") &&
+        !tpath.startsWith("/fonts/") &&
+        tpath !== "/config.js" &&
+        tpath !== "/interface_config.js" &&
+        tpath !== "/pwa-worker.js" && // ADD THIS
+        tpath !== "/manifest.json"
+    ) {
+        // ADD THIS
 
-        console.log('🏠 Room path detected, serving index.html');
-        return '/index.html';
+        console.log("🏠 Room path detected, serving index.html");
+        return "/index.html";
     }
 
     // CRITICAL: Serve these files locally, don't proxy them
-    if (tpath === '/' || tpath === '/index.html') {
-        console.log('📄 Serving local index.html');
-        return '/index.html';
+    if (tpath === "/" || tpath === "/index.html") {
+        console.log("📄 Serving local index.html");
+        return "/index.html";
     }
 
     // Serve config files and service worker locally
-    if (tpath === '/config.js' ||
-        tpath === '/interface_config.js' ||
-        tpath === '/pwa-worker.js' ||         // ADD THIS
-        tpath === '/manifest.json') {          // ADD THIS
-        console.log('📄 Serving local file:', tpath);
+    if (
+        tpath === "/config.js" ||
+        tpath === "/interface_config.js" ||
+        tpath === "/pwa-worker.js" || // ADD THIS
+        tpath === "/manifest.json"
+    ) {
+        // ADD THIS
+        console.log("📄 Serving local file:", tpath);
         return tpath;
     }
 
-    if (tpath.startsWith('/v1/_cdn/')) {
-        tpath = tpath.replace(/\/v1\/_cdn\/[^/]+\//, '/');
+    if (tpath.startsWith("/v1/_cdn/")) {
+        tpath = tpath.replace(/\/v1\/_cdn\/[^/]+\//, "/");
     }
 
     // Serve local static assets
-    if (tpath.startsWith('/css/')
-            || tpath.startsWith('/doc/')
-            || tpath.startsWith('/fonts/')
-            || tpath.startsWith('/images/')
-            || tpath.startsWith('/lang/')
-            || tpath.startsWith('/sounds/')
-            || tpath.startsWith('/static/')
-            || tpath.endsWith('.wasm')) {
-        console.log('📦 Serving static asset:', tpath);
+    if (
+        tpath.startsWith("/css/") ||
+        tpath.startsWith("/doc/") ||
+        tpath.startsWith("/fonts/") ||
+        tpath.startsWith("/images/") ||
+        tpath.startsWith("/lang/") ||
+        tpath.startsWith("/sounds/") ||
+        tpath.startsWith("/static/") ||
+        tpath.endsWith(".wasm")
+    ) {
+        console.log("📦 Serving static asset:", tpath);
         return tpath;
     }
 
-
-
-    if (tpath.startsWith('/libs/')) {
-        if (tpath.endsWith('.min.js') && !fs.existsSync(join(process.cwd(), tpath))) {
-            const newPath = tpath.replace('.min.js', '.js');
-            console.log('📚 Serving non-minified lib:', newPath);
+    if (tpath.startsWith("/libs/")) {
+        if (tpath.endsWith(".min.js") && !fs.existsSync(join(process.cwd(), tpath))) {
+            const newPath = tpath.replace(".min.js", ".js");
+            console.log("📚 Serving non-minified lib:", newPath);
             return newPath;
         }
-        console.log('📚 Serving lib:', tpath);
+        console.log("📚 Serving lib:", tpath);
         return tpath;
     }
 
     // For XMPP/API paths, let the proxy handle themF
-    console.log('🔄 Proxying to backend:', tpath);
+    console.log("🔄 Proxying to backend:", tpath);
     return undefined;
 }
 /**
@@ -308,7 +314,6 @@ function getConfig(options = {}) {
  * @returns {Object} the dev server configuration.
  */
 function getDevServerConfig() {
-
     return {
         client: {
             overlay: {
@@ -316,51 +321,53 @@ function getDevServerConfig() {
                 warnings: false,
             },
         },
-        host: "localhost",
+        host: "172.17.20.127",
         hot: true,
-proxy: [
-  {
-    context: ["/"],
-    bypass: devServerProxyBypass,
-    secure: false,
-    target: devServerProxyTarget,
-    headers: {
-      Host: new URL(devServerProxyTarget).host,
-    },
-    onProxyReq: (proxyReq, req, res) => {
-      // Log when any request is proxied
-      console.log(`🔄 Proxying: ${req.method} ${req.url}`);
+        port: 3000,
+        allowedHosts: "all",
+        proxy: [
+            {
+                context: ["/"],
+                bypass: devServerProxyBypass,
+                secure: false,
+                target: devServerProxyTarget,
+                headers: {
+                    Host: new URL(devServerProxyTarget).host,
+                },
+                onProxyReq: (proxyReq, req, res) => {
+                    // Log when any request is proxied
+                    console.log(`🔄 Proxying: ${req.method} ${req.url}`);
 
-      // Specifically handle BOSH requests
-      if (req.url === '/http-bind' || req.url.startsWith('/http-bind?')) {
-        console.log('📦 BOSH Request detected!');
+                    // Specifically handle BOSH requests
+                    if (req.url === "/http-bind" || req.url.startsWith("/http-bind?")) {
+                        console.log("📦 BOSH Request detected!");
 
-        // Collect the request body
-        let body = [];
-        req.on('data', (chunk) => {
-          body.push(chunk);
-        }).on('end', () => {
-          body = Buffer.concat(body).toString();
-          if (body) {
-            console.log('📦 BOSH Body:', body.substring(0, 200)); // First 200 chars
-          } else {
-            console.log('📦 BOSH Body: (empty)');
-          }
-        });
-      }
-    },
+                        // Collect the request body
+                        let body = [];
+                        req.on("data", (chunk) => {
+                            body.push(chunk);
+                        }).on("end", () => {
+                            body = Buffer.concat(body).toString();
+                            if (body) {
+                                console.log("📦 BOSH Body:", body.substring(0, 200)); // First 200 chars
+                            } else {
+                                console.log("📦 BOSH Body: (empty)");
+                            }
+                        });
+                    }
+                },
 
-    onError: (err, req, res) => {
-      console.error('❌ Proxy error:', err);
-    },
-    onProxyRes: (proxyRes, req, res) => {
-  if (req.url === '/http-bind' || req.url.startsWith('/http-bind?')) {
-    console.log(`📦 BOSH Response status: ${proxyRes.message}`);
-    console.log(`📦 BOSH Response status: ${proxyRes.statusCode}`);
-  }
-}
-  }
-],
+                onError: (err, req, res) => {
+                    console.error("❌ Proxy error:", err);
+                },
+                onProxyRes: (proxyRes, req, res) => {
+                    if (req.url === "/http-bind" || req.url.startsWith("/http-bind?")) {
+                        console.log(`📦 BOSH Response status: ${proxyRes.message}`);
+                        console.log(`📦 BOSH Response status: ${proxyRes.statusCode}`);
+                    }
+                },
+            },
+        ],
 
         server: process.env.CODESPACES ? "http" : "https",
         static: {
